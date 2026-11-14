@@ -1,61 +1,66 @@
-// create element for copy button in code blocks
-var codeBlocks = document.querySelectorAll("pre");
-codeBlocks.forEach(function (codeBlock) {
-  if (
-    (codeBlock.querySelector("pre:not(.lineno)") || codeBlock.querySelector("code")) &&
-    codeBlock.querySelector("code:not(.language-chartjs)") &&
-    codeBlock.querySelector("code:not(.language-diff2html)") &&
-    codeBlock.querySelector("code:not(.language-echarts)") &&
-    codeBlock.querySelector("code:not(.language-geojson)") &&
-    codeBlock.querySelector("code:not(.language-mermaid)") &&
-    codeBlock.querySelector("code:not(.language-vega_lite)")
-  ) {
-    // create copy button
-    var copyButton = document.createElement("button");
+// Share clipboard controls between publication panels and software code blocks.
+(() => {
+  const copyIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>';
+  const copiedIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg>';
+  const errorIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></svg>';
+
+  function addCopyButton(container, content, label) {
+    const copyButton = document.createElement("button");
     copyButton.className = "copy";
     copyButton.type = "button";
-    copyButton.ariaLabel = "Copy code to clipboard";
-    copyButton.innerText = "Copy";
+    copyButton.setAttribute("aria-label", `Copy ${label} to clipboard`);
+    copyButton.title = `Copy ${label}`;
+    copyButton.innerHTML = copyIcon;
 
-    // get code from code block and copy to clipboard
-    copyButton.addEventListener("click", async function () {
-      // check if code block has line numbers
-      // i.e. `kramdown.syntax_highlighter_opts.block.line_numbers` set to true in _config.yml
-      // or using `jekyll highlight` liquid tag with `linenos` option
-      if (codeBlock.querySelector("pre:not(.lineno)")) {
-        // get code from code block ignoring line numbers
-        var code = codeBlock.querySelector("pre:not(.lineno)").innerText.trim();
-      } else {
-        // if (codeBlock.querySelector('code')) {
-        // get code from code block when line numbers are not displayed
-        var code = codeBlock.querySelector("code").innerText.trim();
-      }
+    const status = document.createElement("span");
+    status.className = "sr-only";
+    status.setAttribute("role", "status");
+    let resetTimer;
+
+    copyButton.addEventListener("click", async () => {
+      clearTimeout(resetTimer);
+      status.textContent = "";
       try {
-        await window.navigator.clipboard.writeText(code);
-        copyButton.innerText = "Copied";
+        await navigator.clipboard.writeText(content.innerText.trim());
+        copyButton.innerHTML = copiedIcon;
+        copyButton.title = "Copied";
+        status.textContent = `${label === "abstract" ? "Abstract" : label} copied to clipboard.`;
       } catch {
-        copyButton.innerText = "Select to copy";
+        copyButton.innerHTML = errorIcon;
+        copyButton.title = "Text selected; use your browser’s Copy command";
         const selection = window.getSelection();
         const range = document.createRange();
-        range.selectNodeContents(codeBlock);
+        range.selectNodeContents(content);
         selection.removeAllRanges();
         selection.addRange(range);
+        status.textContent = "Automatic copying is unavailable. Text selected; use your browser’s Copy command.";
       }
-      var waitFor = 3000;
 
-      setTimeout(function () {
-        copyButton.innerText = "Copy";
-      }, waitFor);
+      resetTimer = setTimeout(() => {
+        copyButton.innerHTML = copyIcon;
+        copyButton.title = `Copy ${label}`;
+        status.textContent = "";
+      }, 3000);
     });
 
-    // create wrapper div
-    var wrapper = document.createElement("div");
-    wrapper.className = "code-display-wrapper";
-
-    // add copy button and code block to wrapper div
-    const parent = codeBlock.parentElement;
-    parent.insertBefore(wrapper, codeBlock);
-    wrapper.append(codeBlock);
-    wrapper.append(copyButton);
+    container.classList.add("has-copy-button");
+    container.prepend(copyButton, status);
   }
-});
+
+  document.querySelectorAll(".publications [data-copy-label]").forEach((panel) => {
+    const content = panel.querySelector("pre code, p");
+    if (content) addCopyButton(panel, content, panel.dataset.copyLabel);
+  });
+
+  document.querySelectorAll("pre").forEach((codeBlock) => {
+    if (codeBlock.closest("[data-copy-label], .code-display-wrapper") || codeBlock.parentElement.closest("pre")) return;
+    const code = codeBlock.querySelector("code");
+    if (!code || code.matches(".language-chartjs, .language-diff2html, .language-echarts, .language-geojson, .language-mermaid, .language-vega_lite")) return;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "code-display-wrapper";
+    codeBlock.before(wrapper);
+    wrapper.append(codeBlock);
+    addCopyButton(wrapper, codeBlock.querySelector("pre:not(.lineno)") || code, "code");
+  });
+})();

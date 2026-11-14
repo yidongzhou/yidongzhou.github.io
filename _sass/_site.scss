@@ -277,6 +277,8 @@ details:not([open]) > :not(summary) { display: none; }
 .publications ol.bibliography li .hidden p { max-width: 70ch; margin: 0; line-height: 1.6; }
 .publications ol.bibliography li .hidden pre { margin: 0; padding: 0; font-size: var(--type-small); line-height: 1.5; }
 .publications ol.bibliography li .hidden figure.highlight { margin: 0; }
+.publications ol.bibliography li .hidden.has-copy-button { position: relative; }
+.publications ol.bibliography li .hidden.open.has-copy-button { padding-top: 52px; }
 
 /* Course and package archives: metadata beside substantive material. */
 .teaching-section + .teaching-section { margin-top: var(--section-gap); }
@@ -305,7 +307,10 @@ details:not([open]) > :not(summary) { display: none; }
 .page-content pre { max-width: 100%; padding: 20px; color: var(--site-text); background: var(--site-surface); border: 0; border-radius: 0; box-shadow: none; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--type-small); } // taste-skill-ignore: remove inherited code shadow.
 .code-display-wrapper { position: relative; }
 .code-display-wrapper pre { padding-top: 44px; }
-.code-display-wrapper .copy { position: absolute; top: 8px; right: 12px; padding: 4px 8px; color: var(--site-accent); background: transparent; border: 0; font-size: var(--type-small); cursor: pointer; opacity: 1; }
+.code-display-wrapper > .copy,
+.publications .has-copy-button > .copy { position: absolute; top: 8px; right: 12px; display: grid; place-items: center; width: 32px; height: 32px; padding: 7px; color: var(--site-accent); background: transparent; border: 0; border-radius: 3px; cursor: pointer; opacity: 1; }
+.code-display-wrapper > .copy:hover,
+.publications .has-copy-button > .copy:hover { color: var(--site-accent-dark); background: var(--site-accent-soft); }
 
 /* Natural image proportions; only album index covers are cropped. */
 .photo-intro { max-width: 64ch; margin: 0 0 36px; }

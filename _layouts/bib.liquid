@@ -208,14 +208,14 @@
 
     {% if entry.abstract %}
       <!-- Hidden abstract block -->
-      <div id="abstract-{{ entry.key }}" class="abstract hidden">
+      <div id="abstract-{{ entry.key }}" class="abstract hidden" data-copy-label="abstract">
         <p>{{ entry.abstract }}</p>
       </div>
     {% endif %}
 
     {% if entry.bibtex_show %}
       <!-- Hidden bibtex block -->
-      <div id="bibtex-{{ entry.key }}" class="bibtex hidden">
+      <div id="bibtex-{{ entry.key }}" class="bibtex hidden" data-copy-label="BibTeX">
         {% highlight bibtex %}
         {{- entry.bibtex | hideCustomBibtex -}}
         {% endhighlight %}

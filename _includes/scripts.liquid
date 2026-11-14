@@ -4,7 +4,7 @@
   <script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
-{% if page.permalink == '/software/' %}
+{% if page.permalink == '/software/' or page.permalink == '/publications/' %}
   <script defer src="{{ '/assets/js/copy_code.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
