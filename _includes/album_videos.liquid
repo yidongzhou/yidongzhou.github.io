@@ -1,0 +1,29 @@
+<section class="album-videos" id="videos" aria-labelledby="videos-title">
+  <header class="photo-subalbum-header">
+    <h2 id="videos-title">{{ page.video_title | default: 'Videos' | escape }}</h2>
+    {% if page.video_description %}{{ page.video_description | markdownify }}{% endif %}
+  </header>
+  <div class="photo-gallery">
+    {% for clip in page.videos %}
+      {% assign clip_url = page.url | append: clip.file | relative_url %}
+      <figure class="photo-gallery-item">
+        <div class="album-clip">
+          <video
+            controls playsinline preload="none"
+            src="{{ clip_url }}"
+            poster="{{ page.url | append: clip.poster | relative_url }}"
+            width="{{ clip.width }}" height="{{ clip.height }}"
+            aria-label="{{ clip.description | default: clip.caption | escape }}"
+          >
+            <a href="{{ clip_url }}">Open video ({{ clip.duration }})</a>
+          </video>
+          <button class="album-play" type="button" hidden aria-label="Play video ({{ clip.duration }}): {{ clip.caption | escape }}">
+            <span>{{ clip.duration }}</span>
+          </button>
+        </div>
+        <figcaption>{{ clip.caption | escape }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</section>
+<script defer src="{{ '/assets/js/album-videos.js' | relative_url | bust_file_cache }}"></script>

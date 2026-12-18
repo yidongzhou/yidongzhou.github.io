@@ -9,6 +9,10 @@ layout: default
     <div class="photo-essay-meta">
       {% if page.location %}<span>{{ page.location }}</span>{% endif %}
       {% if page.camera %}<span>{{ page.camera }}{% if page.lens %} · {{ page.lens }}{% endif %}</span>{% endif %}
+      {% if page.videos.size > 0 %}
+        <span>{{ page.date | date: '%B %Y' }}</span>
+        <a href="#videos">{{ page.videos.size }} video{% if page.videos.size > 1 %}s{% endif %} <span aria-hidden="true">↓</span></a>
+      {% endif %}
     </div>
   </header>
 
@@ -21,4 +25,5 @@ layout: default
 
   {% if content != blank %}<div class="photo-essay-story">{{ content }}</div>{% endif %}
   {% include photo_gallery.liquid %}
+  {% if page.videos.size > 0 %}{% include album_videos.liquid %}{% endif %}
 </article>
