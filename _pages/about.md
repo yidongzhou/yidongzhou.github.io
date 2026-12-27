@@ -7,7 +7,7 @@ subtitle: >
   Assistant Professor in Statistics at the
   <a href="https://cla.umn.edu/statistics">University of Minnesota</a>
 hero_intro: >
-  I work on machine learning, causal inference, and nonparametric statistics,
+  I work on generative AI, statistical machine learning, and causal inference,
   with a particular interest in data such as distributions, networks, and curves.
 profile:
   image: profile/prof_pic0.jpg
@@ -41,8 +41,8 @@ background: >
       <p>Fréchet regression and inference for distributions, networks, functions, and manifold-valued data.</p>
     </article>
     <article>
-      <h3>Functional data analysis</h3>
-      <p>Longitudinal trajectories and sparsely observed functional data, motivated by biomedical and population studies.</p>
+      <h3>Generative AI</h3>
+      <p>Generative models that capture the geometry and variability of complex data.</p>
     </article>
   </div>
 </section>

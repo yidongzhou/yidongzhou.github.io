@@ -7,7 +7,7 @@ chinese_name: 周易东
 description: >
   Academic website of Yidong Zhou, Assistant Professor in Statistics at the
   University of Minnesota. Research in machine learning, causal inference,
-  nonparametric statistics, and functional data analysis, with an emphasis on
+  nonparametric statistics, and generative AI, with an emphasis on
   complex and structured data.
 footer_text: School of Statistics, University of Minnesota
 keywords:
@@ -17,7 +17,7 @@ keywords:
   - Machine Learning
   - Causal Inference
   - Nonparametric Statistics
-  - Functional Data Analysis
+  - Generative AI
   - Fréchet Regression
   - Metric Statistics
   - Random Objects
