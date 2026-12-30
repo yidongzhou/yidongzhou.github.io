@@ -8,7 +8,7 @@ subtitle: >
   <a href="https://cla.umn.edu/statistics">University of Minnesota</a>
 hero_intro: >
   I work on generative AI, statistical machine learning, and causal inference,
-  with a particular interest in data such as distributions, networks, and curves.
+  with a particular interest in complex data such as distributions, networks, and curves.
 profile:
   image: profile/prof_pic0.jpg
   image_alt: Portrait of Yidong Zhou outdoors
